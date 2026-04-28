@@ -40,7 +40,7 @@ Returns:
       try {
         const client = getTrelloClient();
         const card = await client.get<TrelloCard>(`/cards/${card_id}`, {
-          fields: "name,desc,due,dueComplete,shortUrl,labels,idMembers,idList,idBoard,closed",
+          fields: "name,desc,due,dueComplete,shortUrl,labels,idMembers,idList,idBoard,closed,pos",
           checklists: "all",
           attachments: "true",
           members: "true",
@@ -71,6 +71,7 @@ Returns:
                   id: item.id,
                   name: item.name,
                   complete: item.state === "complete",
+                  pos: item.pos,
                 })) || [],
             })) || [],
           attachments:
@@ -81,6 +82,7 @@ Returns:
               date: a.date,
             })) || [],
           memberIds: card.idMembers || [],
+          pos: card.pos,
         };
 
         return {
